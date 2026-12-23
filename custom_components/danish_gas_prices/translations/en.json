@@ -1,0 +1,57 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This product is already set up",
+      "cannot_connect": "Could not connect to gasprisguiden.dk",
+      "invalid_page": "Could not read the prices on gasprisguiden.dk; the site may have changed",
+      "reconfigure_successful": "The product was changed"
+    },
+    "error": {
+      "cannot_connect": "Could not connect to gasprisguiden.dk",
+      "invalid_page": "Could not read the prices on gasprisguiden.dk; the site may have changed"
+    },
+    "step": {
+      "user": {
+        "title": "Municipality",
+        "description": "Prices come from Gasprisguiden, run by the Danish Utility Regulator (Forsyningstilsynet).",
+        "data": { "municipality": "Municipality" },
+        "data_description": { "municipality": "The municipality (kommune) you get gas in" }
+      },
+      "supplier": {
+        "title": "Supplier",
+        "data": { "supplier": "Supplier" },
+        "data_description": { "supplier": "The company (leverandør) you buy gas from" }
+      },
+      "product": {
+        "title": "Product",
+        "data": { "product": "Product" },
+        "data_description": { "product": "The product named in your contract; the total price per m³ is shown after it" }
+      },
+      "name": {
+        "title": "Name",
+        "data": { "name": "Name" },
+        "data_description": { "name": "The total price sensor gets this name; the names of the other sensors start with it" }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "gas_price": { "name": "Gas price" },
+      "system_tariff": { "name": "System tariff" },
+      "mandatory_fees": { "name": "Mandatory fees" },
+      "subscription": { "name": "Subscription" },
+      "binding_period": { "name": "Binding period" },
+      "published": { "name": "Prices published" }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": { "message": "Could not connect to gasprisguiden.dk: {error}" },
+    "invalid_page": { "message": "Could not read the prices on gasprisguiden.dk: {error}" }
+  },
+  "issues": {
+    "product_missing": {
+      "title": "{name}: gas product no longer listed",
+      "description": "Gasprisguiden no longer lists \"{product}\", so its sensors are unavailable. The supplier may have renamed or withdrawn it.\n\nTo choose another product, go to **Settings > Devices & services > Danish Gas Prices** and select **Reconfigure** in the menu of \"{name}\". The entities and their history are kept."
+    }
+  }
+}

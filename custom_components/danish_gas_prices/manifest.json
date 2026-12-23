@@ -1,0 +1,17 @@
+{
+  "domain": "danish_gas_prices",
+  "name": "Danish Gas Prices",
+  "categories": [
+    "energy.energy_prices"
+  ],
+  "codeowners": [
+    "@tristangrichard"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/tristangrichard/ha-danish-gas-prices",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tristangrichard/ha-danish-gas-prices/issues",
+  "requirements": [],
+  "version": "0.1.1"
+}

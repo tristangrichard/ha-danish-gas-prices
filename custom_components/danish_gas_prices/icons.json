@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "sensor": {
+      "total_price": { "default": "mdi:cash-multiple" },
+      "gas_price": { "default": "mdi:fire" },
+      "system_tariff": { "default": "mdi:pipe" },
+      "mandatory_fees": { "default": "mdi:receipt-text" },
+      "subscription": { "default": "mdi:file-document" },
+      "binding_period": { "default": "mdi:calendar-lock" }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# The oldest supported Home Assistant (2026.3, see hacs.json).
+pytest-homeassistant-custom-component==0.13.318
