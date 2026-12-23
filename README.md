@@ -59,7 +59,7 @@ Or add it by hand:
 2. Choose your municipality, supplier and product.
 3. Choose a name. The total price sensor gets this name, and the names of the other sensors start with it.
 
-To follow several products, add the integration once for each. After changing contract, use **Reconfigure** to choose the new product; the entities and their history are kept.
+To follow several products, add the integration once for each. After changing contract, open the menu of the entry under **Settings > Devices & services > Danish Gas Prices** and choose **Reconfigure** to change the municipality, supplier or product. The entities and their history are kept.
 
 ## Energy dashboard
 
@@ -67,7 +67,7 @@ Go to **Settings > Dashboards > Energy**, edit your gas source, choose **Use an 
 
 ## Updates
 
-The prices are fetched once a day, or every hour after a failure until it succeeds. Gasprisguiden itself is updated less often; *Prices published* shows when.
+The prices are fetched once a day. If that fails, the last known prices are kept and it tries again every hour; after three days without success the sensors become unavailable. Gasprisguiden itself is updated less often; *Prices published* shows when.
 
 If a product disappears from Gasprisguiden, its sensors become unavailable and a repair issue asks you to choose another one.
 

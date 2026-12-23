@@ -2,6 +2,7 @@
 
 from datetime import timedelta
 
+import pytest
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from homeassistant.config_entries import ConfigEntryState
@@ -77,20 +78,45 @@ async def test_daily_update(hass, entry, aioclient_mock, page_html, freezer):
     assert hass.states.get(TOTAL).state == "13.5"
 
 
-async def test_retry_after_failure(hass, entry, aioclient_mock, page_html, freezer):
+@pytest.mark.parametrize("response", [{"status": 500}, {"text": "<html></html>"}])
+async def test_failure_keeps_last_price(
+    hass, entry, aioclient_mock, page_html, freezer, caplog, response
+):
+    aioclient_mock.get(PAGE_URL, text=page_html)
+    await _setup(hass, entry)
+
+    # The last known price is kept, with a retry every hour and one warning.
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(PAGE_URL, **response)
+    await _later(hass, freezer, days=1, minutes=1)
+    await _later(hass, freezer, hours=1, minutes=1)
+    assert aioclient_mock.call_count == 2
+    assert hass.states.get(TOTAL).state == "15.22"
+    assert caplog.text.count("using the last known ones") == 1
+
+    # New prices are picked up by the next retry, then daily updates resume.
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(PAGE_URL, text=page_html.replace("15,22 kr.", "13,5 kr."))
+    await _later(hass, freezer, hours=1, minutes=1)
+    assert hass.states.get(TOTAL).state == "13.5"
+    assert entry.runtime_data.update_interval == timedelta(days=1)
+
+
+async def test_long_failure(hass, entry, aioclient_mock, page_html, freezer):
     aioclient_mock.get(PAGE_URL, text=page_html)
     await _setup(hass, entry)
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(PAGE_URL, status=500)
-    await _later(hass, freezer, days=1, minutes=1)
+    await _later(hass, freezer, days=2, hours=23)
+    assert hass.states.get(TOTAL).state == "15.22"
+    await _later(hass, freezer, hours=2)
     assert hass.states.get(TOTAL).state == "unavailable"
 
     aioclient_mock.clear_requests()
     aioclient_mock.get(PAGE_URL, text=page_html)
     await _later(hass, freezer, hours=1, minutes=1)
     assert hass.states.get(TOTAL).state == "15.22"
-    assert entry.runtime_data.update_interval == timedelta(days=1)
 
 
 async def test_setup_retry(hass, entry, aioclient_mock):
